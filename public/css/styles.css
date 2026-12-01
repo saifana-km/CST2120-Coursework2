@@ -276,3 +276,164 @@ footer {
     text-align: center;
     color: #518671;
 }
+
+/* ===== Nav buttons (Login / Register) styled like the nav links ===== */
+.nav-links button {
+    display: block;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nav-links button:hover {
+    background-color: #518671;
+}
+
+/* ===== Modal background overlay ===== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* ===== Modal box ===== */
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+    border: 4px solid #7ebfa5;
+    border-radius: 24px;
+    background-color: #f9d3ae;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: modal-pop 0.2s ease-out;
+}
+
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal h2 {
+    margin: 0 0 1.25rem;
+    color: #518671;
+    text-align: center;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    border: none;
+    background: none;
+    color: #518671;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #2f5a48;
+}
+
+/* ===== Form fields ===== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form label {
+    margin: 0.75rem 0 0.3rem 0.5rem;
+    color: #518671;
+    font-weight: 600;
+}
+
+.auth-form input,
+.auth-form select {
+    padding: 0.6rem 1rem;
+    border: 3px solid #7ebfa5;
+    border-radius: 999px;
+    background-color: #ffffff;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+    border-color: #518671;
+}
+
+/* ===== Error / success message ===== */
+.form-message {
+    min-height: 1.2em;
+    margin: 0.75rem 0 0;
+    color: #c0392b;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ===== Submit button (matches the Post button) ===== */
+.form-submit {
+    margin-top: 0.75rem;
+    padding: 0.7rem 1.5rem;
+    border: 4px solid #7ebfa5;
+    border-radius: 999px;
+    background-color: #7ebfa5;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.form-submit:hover {
+    background-color: #518671;
+    border-color: #518671;
+}
+
+/* ===== Switch between login and register ===== */
+.modal-switch {
+    margin: 1.25rem 0 0;
+    color: #518671;
+    text-align: center;
+}
+
+.link-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #518671;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
