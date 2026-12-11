@@ -206,12 +206,169 @@ header {
 .panel-main {
     grid-column: 1;
     grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 }
 
 .panel-side {
     grid-column: 2;
     grid-row: 1 / 3;
     color: #ffffff;
+}
+
+/* ===== Post card ===== */
+.post {
+    padding: 1.25rem;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    color: #333333;
+}
+
+/* ===== Post header ===== */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.post-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-author {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.post-name {
+    color: #518671;
+    font-weight: 700;
+}
+
+.post-time {
+    color: #888888;
+    font-size: 0.8rem;
+}
+
+.follow-btn {
+    padding: 0.35rem 1rem;
+    border: 3px solid #7ebfa5;
+    border-radius: 999px;
+    background: none;
+    color: #518671;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.follow-btn:hover {
+    background-color: #7ebfa5;
+    color: #ffffff;
+}
+
+/* ===== Post content ===== */
+.post-text {
+    margin: 1rem 0;
+    line-height: 1.5;
+}
+
+.post-image {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* ===== Like / comment buttons ===== */
+.post-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 999px;
+    background-color: #f3f3f3;
+    color: #555555;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #e3f2ec;
+}
+
+.like-btn.liked {
+    background-color: #ffe3e3;
+    color: #c0392b;
+}
+
+.action-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== Comments ===== */
+.post-comments {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #eeeeee;
+}
+
+.comment {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+}
+
+.comment-name {
+    margin-right: 0.3rem;
+    color: #518671;
+    font-weight: 700;
+}
+
+.comment-form {
+    display: flex;
+    margin-top: 0.75rem;
+    border: 3px solid #7ebfa5;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.comment-form input {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: none;
+    outline: none;
+    font: inherit;
+}
+
+.comment-form button {
+    padding: 0 1.2rem;
+    border: none;
+    background-color: #7ebfa5;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.comment-form button:hover {
+    background-color: #518671;
 }
 
 /* ===== Side panel heading ===== */
@@ -295,73 +452,129 @@ footer {
     background-color: #518671;
 }
 
-/* ===== Modal background overlay ===== */
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
-    background-color: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(3px);
-}
-
-.modal-overlay.hidden {
+/* ===== Page switching ===== */
+.page.hidden {
     display: none;
 }
 
-body.modal-open {
-    overflow: hidden;
+/* ===== Logo button ===== */
+.logo-link {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
 }
 
-/* ===== Modal box ===== */
-.modal {
-    position: relative;
+/* ===== Active nav button ===== */
+.nav-links button.current {
+    color: #518671;
+    border-bottom: 3px solid #518671;
+}
+
+.nav-links button.current:hover {
+    color: #ffffff;
+}
+
+/* ===== Login / Register pages ===== */
+.auth-page,
+.profile-page {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+}
+
+.auth-card {
     width: 100%;
     max-width: 420px;
-    max-height: 90vh;
-    overflow-y: auto;
     padding: 2rem;
     border: 4px solid #7ebfa5;
     border-radius: 24px;
     background-color: #f9d3ae;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    animation: modal-pop 0.2s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-@keyframes modal-pop {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-.modal h2 {
+.auth-card h2 {
     margin: 0 0 1.25rem;
     color: #518671;
     text-align: center;
 }
 
-.modal-close {
-    position: absolute;
-    top: 0.75rem;
-    right: 1rem;
-    border: none;
-    background: none;
-    color: #518671;
-    font-size: 1.8rem;
-    line-height: 1;
-    cursor: pointer;
+/* ===== Profile page ===== */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    border: 4px solid #7ebfa5;
+    border-radius: 24px;
+    background-color: #f9d3ae;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-.modal-close:hover {
-    color: #2f5a48;
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border: 5px solid #7ebfa5;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ffffff;
+}
+
+.upload-btn {
+    margin-top: 0.75rem;
+    padding: 0.35rem 1rem;
+    border: 3px solid #7ebfa5;
+    border-radius: 999px;
+    color: #518671;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.upload-btn:hover {
+    background-color: #7ebfa5;
+    color: #ffffff;
+}
+
+.file-input {
+    display: none;
+}
+
+.profile-name {
+    margin: 1rem 0 1.5rem;
+    color: #518671;
+    font-size: 1.8rem;
+}
+
+/* ===== Follower / following counts ===== */
+.profile-stats {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 1rem;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-number {
+    color: #518671;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: #777777;
+    font-size: 0.9rem;
 }
 
 /* ===== Form fields ===== */
@@ -401,6 +614,19 @@ body.modal-open {
     text-align: center;
 }
 
+/* ===== Field error messages ===== */
+.field-error {
+    min-height: 1em;
+    margin: 0.25rem 0 0 0.75rem;
+    color: #c0392b;
+    font-size: 0.8rem;
+}
+
+.form-message.success {
+    color: #518671;
+    font-weight: 600;
+}
+
 /* ===== Submit button (matches the Post button) ===== */
 .form-submit {
     margin-top: 0.75rem;
@@ -421,7 +647,7 @@ body.modal-open {
 }
 
 /* ===== Switch between login and register ===== */
-.modal-switch {
+.auth-switch {
     margin: 1.25rem 0 0;
     color: #518671;
     text-align: center;

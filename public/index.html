@@ -14,9 +14,9 @@
         <nav class="navbar">
 
             <!-- Logo -->
-            <a href="index.html" class="logo-link">
+            <button type="button" class="logo-link" data-page="home-page" aria-label="Home">
                 <img src="images/logo.svg" alt="Cooking Corner Logo" class="logo-img">
-            </a>
+            </button>
 
             <!-- Search bar -->
             <div class="search-bar">
@@ -28,10 +28,10 @@
 
             <!-- Navigation links -->
             <ul class="nav-links">
-                <li><a href="index.html" class="current">Home</a></li>
-                <li><a href="">Community</a></li>
-                <li><button type="button" id="login-open-btn">Login</button></li>
-                <li><button type="button" id="register-open-btn">Register</button></li>
+                <li><button type="button" data-page="home-page" class="current">Home</button></li>
+                <li><button type="button" data-page="login-page">Login</button></li>
+                <li><button type="button" data-page="register-page">Register</button></li>
+                <li><button type="button" data-page="profile-page">Profile</button></li>
             </ul>
 
         </nav>
@@ -39,7 +39,7 @@
 
     <!-- MAIN CONTENT -->
     <main>
-        <div class="content-layout">
+        <div id="home-page" class="page content-layout">
 
             <!-- Feed tabs -->
             <div class="feed-sections">
@@ -55,6 +55,75 @@
 
             <!-- Posts -->
             <section class="panel panel-main">
+
+                <!-- Post with picture -->
+                <article class="post">
+                    <div class="post-header">
+                        <img src="images/avatar.svg" alt="" class="post-avatar">
+                        <div class="post-author">
+                            <span class="post-name">Cristian Adunis</span>
+                            <span class="post-time">1 hour ago</span>
+                        </div>
+                        <button type="button" class="follow-btn">Follow</button>
+                    </div>
+
+                    <p class="post-text">The creamiest, garliciest pasta, DM me for the recipe 🍝</p>
+                    <img src="images/sample-pasta.jpg" alt="Creamy garlic pasta in a white bowl" class="post-image">
+
+                    <div class="post-actions">
+                        <button type="button" class="action-btn like-btn" aria-label="Like">
+                            <img src="images/heart.svg" alt="" class="action-icon">
+                            <span class="like-count">2</span>
+                        </button>
+                        <button type="button" class="action-btn" aria-label="Comments">
+                            <img src="images/comment.svg" alt="" class="action-icon">
+                            <span>2</span>
+                        </button>
+                    </div>
+
+                    <div class="post-comments">
+                        <p class="comment"><span class="comment-name">Omar</span> OMG! I'm starving!</p>
+                        <p class="comment"><span class="comment-name">Lina</span> Saving this for the weekend 😋</p>
+
+                        <div class="comment-form">
+                            <input type="text" placeholder="Write a comment..." aria-label="Write a comment">
+                            <button type="button">Send</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Text-only post -->
+                <article class="post">
+                    <div class="post-header">
+                        <img src="images/avatar.svg" alt="" class="post-avatar">
+                        <div class="post-author">
+                            <span class="post-name">Saifana M</span>
+                            <span class="post-time">5 hours ago</span>
+                        </div>
+                        <button type="button" class="follow-btn">Follow</button>
+                    </div>
+
+                    <p class="post-text">I love pasta bro</p>
+
+                    <div class="post-actions">
+                        <button type="button" class="action-btn like-btn" aria-label="Like">
+                            <img src="images/heart.svg" alt="" class="action-icon">
+                            <span class="like-count">0</span>
+                        </button>
+                        <button type="button" class="action-btn" aria-label="Comments">
+                            <img src="images/comment.svg" alt="" class="action-icon">
+                            <span>0</span>
+                        </button>
+                    </div>
+
+                    <div class="post-comments">
+                        <div class="comment-form">
+                            <input type="text" placeholder="Write a comment..." aria-label="Write a comment">
+                            <button type="button">Send</button>
+                        </div>
+                    </div>
+                </article>
+
             </section>
 
             <!-- Sidebar -->
@@ -66,6 +135,100 @@
             </aside>
 
         </div>
+
+        <!-- LOGIN PAGE -->
+        <section id="login-page" class="page auth-page hidden">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+
+        <form id="login-form" class="auth-form" novalidate>
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" placeholder="you@example.com">
+            <p id="login-email-error" class="field-error"></p>
+
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" placeholder="Your password">
+            <p id="login-password-error" class="field-error"></p>
+
+            <p id="login-message" class="form-message"></p>
+
+            <button type="submit" class="form-submit">Login</button>
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <button type="button" class="link-btn" data-page="register-page">Register</button>
+        </p>
+    </div>
+        </section>
+
+        <!-- REGISTER PAGE -->
+        <section id="register-page" class="page auth-page hidden">
+            <div class="auth-card">
+                <h2>Join The Cooking Corner</h2>
+
+                <form id="register-form" class="auth-form" novalidate>
+                    <label for="register-name">Name</label>
+                    <input type="text" id="register-name" name="name" placeholder="Your name">
+                    <p id="register-name-error" class="field-error"></p>
+
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" placeholder="you@example.com">
+                    <p id="register-email-error" class="field-error"></p>
+
+                    <label for="register-dob">Date of Birth</label>
+                    <input type="date" id="register-dob" name="dob">
+                    <p id="register-dob-error" class="field-error"></p>
+
+                    <label for="register-gender">Gender</label>
+                    <select id="register-gender" name="gender">
+                        <option value="" disabled selected>Select gender</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                    <p id="register-gender-error" class="field-error"></p>
+
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" placeholder="At least 8 characters">
+                    <p id="register-password-error" class="field-error"></p>
+
+                    <p id="register-message" class="form-message"></p>
+
+                    <button type="submit" class="form-submit">Create Account</button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button type="button" class="link-btn" data-page="login-page">Login</button>
+                </p>
+            </div>
+        </section>
+
+        <!-- PROFILE PAGE -->
+        <section id="profile-page" class="page profile-page hidden">
+            <div class="profile-card">
+                <img src="images/avatar.svg" alt="Profile picture" id="profile-avatar" class="profile-avatar">
+
+                <label for="profile-upload" class="upload-btn">Change Photo</label>
+                <input type="file" id="profile-upload" accept="image/*" class="file-input">
+
+                <h2 id="profile-name" class="profile-name">Saifana M</h2>
+
+                <div class="profile-stats">
+                    <div class="stat">
+                        <span id="follower-count" class="stat-number">0</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat">
+                        <span id="following-count" class="stat-number">0</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- FOOTER -->
@@ -89,56 +252,6 @@
 
         </div>
     </footer>
-
-    <!-- Login Modal -->
-    <div id="login-modal" class="modal-overlay hidden">
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
-            <button type="button" class="modal-close" aria-label="Close">&times;</button>
-            <h2 id="login-title">Welcome Back</h2>
-
-            <form id="login-form" class="auth-form">
-                <label for="login-email">Email</label>
-                <input type="email" id="login-email" name="email" placeholder="you@example.com" required>
-
-                <label for="login-password">Password</label>
-                <input type="password" id="login-password" name="password" placeholder="Your password" required>
-
-                <p id="login-message" class="form-message"></p>
-
-                <button type="submit" class="form-submit">Login</button>
-            </form>
-
-            <p class="modal-switch">
-                Don't have an account?
-                <button type="button" id="switch-to-register" class="link-btn">Register</button>
-            </p>
-        </div>
-    </div>
-
-    <!-- Register Modal -->
-    <div id="register-modal" class="modal-overlay hidden">
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="register-title">
-            <button type="button" class="modal-close" aria-label="Close">&times;</button>
-            <h2 id="register-title">Join The Cooking Corner</h2>
-
-            <form id="register-form" class="auth-form">
-                <label for="register-name">Name</label>
-                <input type="text" id="register-name" name="name" placeholder="Your name" required>
-
-                <label for="register-email">Email</label>
-                <input type="email" id="register-email" name="email" placeholder="you@example.com" required>
-
-                <label for="register-dob">Date of Birth</label>
-                <input type="date" id="register-dob" name="dob" required>
-
-                <label for="register-gender">Gender</label>
-                <select id="register-gender" name="gender" required>
-                    <option value="" disabled selected>Select gender</option>
-                    <option value="female">Female</option>
-                    <option value="male">Male</option>
-                    <option value="other">Other</option>
-                    <option value="prefer-not-to-say">Prefer not to say</option>
-                </select>
 
 </body>
 </html>
