@@ -48,7 +48,7 @@ app.post('/M01088086/login', (request,response)=> {
 response.send({login:false, message:"Username or password incorrect."});
 });
 
-// ===== Login Status ====
+// Login Status
 app.get('/M01088086/login', (request,response)=> {
     if(!("email" in request.session))
         response.send({login:false});
@@ -57,7 +57,7 @@ app.get('/M01088086/login', (request,response)=> {
     }
 });
 
-// ==== Sign Out =====
+// Sign Out
 app.delete('/M01088086/login', (request,response) => {
     request.session.destroy( err => {
         if(err)

@@ -1,9 +1,8 @@
-// ===== Page switching =====
+// Page switching
 
 const pages = document.querySelectorAll(".page");
 const pageButtons = document.querySelectorAll("[data-page]");
 
-// Show one page, hide the rest, and highlight the matching nav button
 function showPage(pageId) {
     for (const page of pages) {
         page.classList.toggle("hidden", page.id !== pageId);
@@ -18,18 +17,13 @@ for (const button of pageButtons) {
     button.addEventListener("click", () => showPage(button.dataset.page));
 }
 
-// ===== Validation patterns =====
+// Validation patterns
 
-// Letters, spaces, hyphens and apostrophes; 2–50 characters
 const nameRegex = /^[A-Za-z][A-Za-z' -]{1,49}$/;
-
-// Something@something.something with no spaces
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// At least 8 characters with a lower-case, upper-case, number and special character
 const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d\s]).{8,}$/;
 
-// ===== Error messages =====
+// Error messages
 
 function showError(fieldId, message) {
     document.getElementById(fieldId + "-error").textContent = message;
@@ -44,7 +38,7 @@ function clearErrors(form) {
     message.classList.remove("success");
 }
 
-// ===== Register form =====
+// Register form
 
 const registerForm = document.getElementById("register-form");
 
@@ -100,13 +94,12 @@ registerForm.addEventListener("submit", (event) => {
         return;
     }
 
-    // Details are valid: send them to POST /{ID}/users with fetch() once the server is built
     const message = document.getElementById("register-message");
     message.classList.add("success");
     message.textContent = "All details are valid!";
 });
 
-// ===== Login form =====
+// Login form
 
 const loginForm = document.getElementById("login-form");
 
@@ -135,7 +128,6 @@ loginForm.addEventListener("submit", (event) => {
         return;
     }
 
-    // Details are valid: send them to POST /{ID}/login with fetch() once the server is built
     const message = document.getElementById("login-message");
     message.classList.add("success");
     message.textContent = "All details are valid!";

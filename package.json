@@ -1,0 +1,25 @@
+{
+  "name": "cst2120-coursework2",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/saifana-km/CST2120-Coursework2#readme",
+  "bugs": {
+    "url": "https://github.com/saifana-km/CST2120-Coursework2/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saifana-km/CST2120-Coursework2.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "register.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.10.0"
+  }
+}
