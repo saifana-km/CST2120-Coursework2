@@ -287,6 +287,13 @@ header {
     border-radius: 16px;
 }
 
+.posts-message {
+    margin: 2rem 0;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: center;
+}
+
 /* ===== Like / comment buttons ===== */
 .post-actions {
     display: flex;
@@ -435,6 +442,11 @@ footer {
 }
 
 /* ===== Nav buttons (Login / Register) styled like the nav links ===== */
+
+.nav-links li.hidden {
+    display: none;
+}
+
 .nav-links button {
     display: block;
     padding: 0.5rem 1rem;

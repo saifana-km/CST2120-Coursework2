@@ -29,9 +29,10 @@
             <!-- Navigation links -->
             <ul class="nav-links">
                 <li><button type="button" data-page="home-page" class="current">Home</button></li>
-                <li><button type="button" data-page="login-page">Login</button></li>
-                <li><button type="button" data-page="register-page">Register</button></li>
-                <li><button type="button" data-page="profile-page">Profile</button></li>
+                <li class="logged-out"><button type="button" data-page="login-page">Login</button></li>
+                <li class="logged-out"><button type="button" data-page="register-page">Register</button></li>
+                <li class="logged-in hidden"><button type="button" data-page="profile-page">Profile</button></li>
+                <li class="logged-in hidden"><button type="button" id="logout-btn">Logout</button></li>
             </ul>
 
         </nav>
@@ -54,56 +55,23 @@
             </div>
 
             <!-- Posts -->
-            <section class="panel panel-main">
+            <section id="posts-container" class="panel panel-main">
+                <p class="posts-message">Loading posts...</p>
+            </section>
 
-                <!-- Post with picture -->
+            <!-- Post template -->
+            <template id="post-template">
                 <article class="post">
                     <div class="post-header">
                         <img src="images/avatar.svg" alt="" class="post-avatar">
                         <div class="post-author">
-                            <span class="post-name">Cristian Adunis</span>
-                            <span class="post-time">1 hour ago</span>
+                            <span class="post-name"></span>
+                            <span class="post-time"></span>
                         </div>
                         <button type="button" class="follow-btn">Follow</button>
                     </div>
 
-                    <p class="post-text">The creamiest, garliciest pasta, comment for the recipe 🍝</p>
-                    <img src="images/sample-pasta.jpg" alt="Creamy garlic pasta in a white bowl" class="post-image">
-
-                    <div class="post-actions">
-                        <button type="button" class="action-btn like-btn" aria-label="Like">
-                            <img src="images/heart.svg" alt="" class="action-icon">
-                            <span class="like-count">2</span>
-                        </button>
-                        <button type="button" class="action-btn" aria-label="Comments">
-                            <img src="images/comment.svg" alt="" class="action-icon">
-                            <span>2</span>
-                        </button>
-                    </div>
-
-                    <div class="post-comments">
-                        <p class="comment"><span class="comment-name">Lia</span> OMG! I'm starving!</p>
-                        <p class="comment"><span class="comment-name">Hazar</span> Saving this for the weekend 😋</p>
-
-                        <div class="comment-form">
-                            <input type="text" placeholder="Write a comment..." aria-label="Write a comment">
-                            <button type="button">Send</button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Text-only post -->
-                <article class="post">
-                    <div class="post-header">
-                        <img src="images/avatar.svg" alt="" class="post-avatar">
-                        <div class="post-author">
-                            <span class="post-name">Saifana M</span>
-                            <span class="post-time">5 hours ago</span>
-                        </div>
-                        <button type="button" class="follow-btn">Follow</button>
-                    </div>
-
-                    <p class="post-text">I love pasta bro</p>
+                    <p class="post-text"></p>
 
                     <div class="post-actions">
                         <button type="button" class="action-btn like-btn" aria-label="Like">
@@ -123,8 +91,7 @@
                         </div>
                     </div>
                 </article>
-
-            </section>
+            </template>
 
             <!-- Sidebar -->
             <aside class="panel panel-side">
@@ -237,10 +204,10 @@
 
             <!-- Social media links -->
             <div class="footer-socials">
-                <a href="https://facebook.com" target="_blank" rel="noopener"><img src="images/fblogo.png" alt="Facebook"></a>
-                <a href="https://instagram.com" target="_blank" rel="noopener"><img src="images/iglogo.png" alt="Instagram"></a>
-                <a href="https://twitter.com" target="_blank" rel="noopener"><img src="images/xlogo.png" alt="Twitter"></a>
-                <a href="https://discord.com" target="_blank" rel="noopener"><img src="images/dclogo.png" alt="Discord"></a>
+                <a href="https://facebook.com" target="_blank" rel="noopener"><img src="images/fblogo.svg" alt="Facebook"></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener"><img src="images/iglogo.svg" alt="Instagram"></a>
+                <a href="https://twitter.com" target="_blank" rel="noopener"><img src="images/xlogo.svg" alt="Twitter"></a>
+                <a href="https://discord.com" target="_blank" rel="noopener"><img src="images/dclogo.svg" alt="Discord"></a>
             </div>
 
             <!-- Logo -->
