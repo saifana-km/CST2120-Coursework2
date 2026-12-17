@@ -2,6 +2,10 @@
 let currentUserId = null;
 let followingIds = [];
 
+// Which posts are showing: "latest", "feed" or "search"
+let currentFeed = "latest";
+let searchTerm = "";
+
 // Sends a request to the server and returns the JSON reply
 async function sendRequest(url, method, data) {
     const options = { method: method };
@@ -74,7 +78,7 @@ function updateLoginState(isLoggedIn, name) {
     }
 }
 
-// Load logged user
+// Load who is logged in, their profile, then the posts
 async function refreshSession() {
     const result = await sendRequest("/M01088086/login", "GET");
 
@@ -83,11 +87,14 @@ async function refreshSession() {
 
     if (currentUserId) {
         await loadProfile();
+    } else if (currentFeed === "feed") {
+        selectFeed("latest");
     }
 
-    await refreshSession();
+    updateLoginState(Boolean(result.login), result.name);
     loadPosts();
 }
+
 // Register
 
 const registerForm = document.getElementById("register-form");
@@ -145,24 +152,15 @@ registerForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    try {
-        const response = await fetch("/M01088086/users", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, email, dob, gender, password })
-        });
-        const result = await response.json();
+    const result = await sendRequest("/M01088086/users", "POST", { name, email, dob, gender, password });
 
-        if (result.registration) {
-            message.classList.add("success");
-            message.textContent = "Account created! Taking you to login...";
-            registerForm.reset();
-            setTimeout(() => showPage("login-page"), 1500);
-        } else {
-            message.textContent = result.message;
-        }
-    } catch (error) {
-        message.textContent = "Could not reach the server. Please try again.";
+    if (result.registration) {
+        message.classList.add("success");
+        message.textContent = "Account created! Taking you to login...";
+        registerForm.reset();
+        setTimeout(() => showPage("login-page"), 1500);
+    } else {
+        message.textContent = result.message;
     }
 });
 
@@ -196,36 +194,24 @@ loginForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    try {
-        const response = await fetch("/M01088086/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password })
-        });
-        const result = await response.json();
+    const result = await sendRequest("/M01088086/login", "POST", { email, password });
 
-        if (result.login) {
-            loginForm.reset();
-            updateLoginState(true, result.name);
-            showPage("home-page");
-        } else {
-            message.textContent = result.message;
-        }
-    } catch (error) {
-        message.textContent = "Could not reach the server. Please try again.";
+    if (result.login) {
+        loginForm.reset();
+        await refreshSession();
+        showPage("home-page");
+    } else {
+        message.textContent = result.message;
     }
 });
 
 // Logout
 
 document.getElementById("logout-btn").addEventListener("click", async () => {
-    try {
-        await fetch("/M01088086/login", { method: "DELETE" });
-    } finally {
-        document.getElementById("post-form").classList.add("hidden");
-        await refreshSession();
-        showPage("home-page");
-    }
+    await sendRequest("/M01088086/login", "DELETE");
+    document.getElementById("post-form").classList.add("hidden");
+    await refreshSession();
+    showPage("home-page");
 });
 
 // POSTS
@@ -233,27 +219,7 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
 const postsContainer = document.getElementById("posts-container");
 const postTemplate = document.getElementById("post-template");
 
-// Time stamp
-function timeAgo(timeStamp) {
-    const minutes = Math.floor((Date.now() - new Date(timeStamp)) / 60000);
-
-    if (minutes < 1) {
-        return "Just now";
-    }
-    if (minutes < 60) {
-        return minutes + " min ago";
-    }
-
-    const hours = Math.floor(minutes / 60);
-    if (hours < 24) {
-        return hours + (hours === 1 ? " hour ago" : " hours ago");
-    }
-
-    const days = Math.floor(hours / 24);
-    return days + (days === 1 ? " day ago" : " days ago");
-}
-
-// Show messages
+// Show a message in the posts panel instead of posts
 function showPostsMessage(text) {
     const message = document.createElement("p");
     message.className = "posts-message";
@@ -363,6 +329,7 @@ async function toggleFollow(userId) {
 
     if (!result.error) {
         await loadProfile();
+        loadPosts();
     }
 }
 
@@ -414,34 +381,129 @@ async function loadProfile() {
     fillUserList(document.getElementById("followers-list"), result.followers, false);
 }
 
-// Fetching posts
-async function loadPosts() {
-    try {
-        const response = await fetch("/M01088086/contents");
-        const result = await response.json();
+// FEED TABS
 
-        if (result.error) {
-            showPostsMessage(result.message);
-            return;
-        }
+const feedUrls = {
+    latest: "/M01088086/contents",
+    feed: "/M01088086/feed"
+};
+const feedTabs = document.querySelectorAll(".feed-tab");
 
-        if (result.posts.length === 0) {
-            showPostsMessage("No posts yet.");
-            return;
-        }
-
-        postsContainer.replaceChildren();
-        for (const post of result.posts) {
-            postsContainer.append(createPostElement(post));
-        }
-    } catch (error) {
-        showPostsMessage("Could not load posts: " + error.message);
+// Highlight the chosen tab
+function selectFeed(feedName) {
+    currentFeed = feedName;
+    for (const tab of feedTabs) {
+        tab.classList.toggle("current", tab.dataset.feed === feedName);
     }
 }
 
-loadPosts();
+for (const tab of feedTabs) {
+    tab.addEventListener("click", () => {
+        selectFeed(tab.dataset.feed);
+        loadPosts();
+    });
+}
 
-// New post form
+// The server path for the posts currently showing
+function getPostsUrl() {
+    if (currentFeed === "search") {
+        return "/M01088086/contents?q=" + encodeURIComponent(searchTerm);
+    }
+    return feedUrls[currentFeed];
+}
+
+// Get the posts from the server and display them
+async function loadPosts() {
+    const result = await sendRequest(getPostsUrl(), "GET");
+
+    if (result.error || result.login === false) {
+        showPostsMessage(result.message || "Could not load posts.");
+        return;
+    }
+
+    if (result.posts.length === 0) {
+        const emptyMessages = {
+            latest: "No posts yet.",
+            feed: "No posts from people you follow yet.",
+            search: "No posts match your search."
+        };
+        showPostsMessage(emptyMessages[currentFeed]);
+        return;
+    }
+
+    postsContainer.replaceChildren();
+    for (const post of result.posts) {
+        postsContainer.append(createPostElement(post));
+    }
+}
+
+// SEARCH
+
+const searchInput = document.getElementById("search-input");
+const searchButton = document.getElementById("search-btn");
+const userResults = document.getElementById("user-results");
+
+// Show matching users in the sidebar with follow buttons
+function showUserResults(users) {
+    userResults.replaceChildren();
+    const otherUsers = users.filter((user) => user._id !== currentUserId);
+
+    if (otherUsers.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty-list";
+        empty.textContent = "No users found";
+        userResults.append(empty);
+        return;
+    }
+
+    for (const user of otherUsers) {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = user.name;
+        item.append(name);
+
+        if (currentUserId) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "follow-btn";
+            setFollowButton(button, followingIds.includes(user._id));
+            button.addEventListener("click", async () => {
+                await toggleFollow(user._id);
+                setFollowButton(button, followingIds.includes(user._id));
+            });
+            item.append(button);
+        }
+
+        userResults.append(item);
+    }
+}
+
+// Search posts and users at the same time
+async function runSearch() {
+    searchTerm = searchInput.value.trim();
+    showPage("home-page");
+
+    if (searchTerm === "") {
+        selectFeed("latest");
+        loadPosts();
+        return;
+    }
+
+    selectFeed("search");
+    loadPosts();
+
+    const result = await sendRequest("/M01088086/users?q=" + encodeURIComponent(searchTerm), "GET");
+    showUserResults(result.users || []);
+}
+
+searchButton.addEventListener("click", runSearch);
+searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        runSearch();
+    }
+});
+
+// NEW POST FORM
 
 const postButton = document.getElementById("post-btn");
 const postForm = document.getElementById("post-form");
@@ -505,63 +567,61 @@ postForm.addEventListener("submit", async (event) => {
     }
 });
 
-// Fetching users
-async function loadUsers() {
-    try {
-        const response = await fetch("/M01088086/contents");
-        const result = await response.json();
+// THIRD-PARTY RECIPE (TheMealDB, fetched through the server)
 
-        if (result.error) {
-            showPostsMessage(result.message);
-            return;
-        }
+const mealImage = document.getElementById("meal-image");
+const mealName = document.getElementById("meal-name");
+const mealInfo = document.getElementById("meal-info");
+const mealLink = document.getElementById("meal-link");
 
-        if (result.posts.length === 0) {
-            showPostsMessage("No posts yet.");
-            return;
-        }
+// Get a random recipe from the server and show it in the sidebar
+async function loadMeal() {
+    mealName.textContent = "Loading a recipe...";
+    const result = await sendRequest("/M01088086/meal", "GET");
 
-        postsContainer.replaceChildren();
-        for (const post of result.posts) {
-            postsContainer.append(createPostElement(post));
-        }
-    } catch (error) {
-        showPostsMessage("Could not load posts: " + error.message);
-    }
-}
-
-// Uploading images
-async function uploadFile() {
-    const serverResponse = document.getElementById("ServerResponse");
-
-    serverResponse.innerHTML = "";
-
-    let fileArray = document.getElementById("FileInput").files;
-    if(fileArray.length !== 1){
-        serverResponse.innerHTML = "Please select file to upload.";
-        return;
-    }
-    const formData = new FormData();
-    formData.append('myFile', fileArray[0]);
-
-try {
-    const response = await fetch("/M01088086/upload", {
-        method: "POST",
-        body: formData,
-    });
-
-    const result = await response.json();
-    if(!result.upload){
-        serverResponse.innerHTML = "Error uploading file: " + result.error;
+    if (result.error) {
+        mealName.textContent = result.message;
+        mealInfo.textContent = "";
+        mealImage.hidden = true;
+        mealLink.hidden = true;
         return;
     }
 
-    serverResponse.innerHTML = `File uploaded successfully: ${result.filename}.`;
+    mealImage.src = result.image;
+    mealImage.alt = result.name;
+    mealImage.hidden = false;
+    mealName.textContent = result.name;
+    mealInfo.textContent = result.category + " · " + result.area;
 
-    document.querySelector('#UploadedImage').innerHTML = `<img src="uploads/${result.filename}">`;
+    mealLink.href = result.link;
+    mealLink.hidden = result.link === "";
 }
-catch (error){
-    console.error("Error:", error);}
+
+document.getElementById("meal-refresh").addEventListener("click", loadMeal);
+loadMeal();
+
+// AI CHAT (Groq, through the server)
+
+const aiInput = document.getElementById("ai-input");
+const aiReply = document.getElementById("ai-reply");
+
+// Send the question to the server and show the AI's reply
+async function askAi() {
+    const message = aiInput.value.trim();
+    if (message === "") {
+        return;
+    }
+
+    aiReply.textContent = "Thinking...";
+    const result = await sendRequest("/M01088086/ai/chat", "POST", { message });
+    aiReply.textContent = result.error ? result.message : result.reply;
 }
+
+document.getElementById("ai-send").addEventListener("click", askAi);
+aiInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        askAi();
+    }
+});
 
 refreshSession();

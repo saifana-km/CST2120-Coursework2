@@ -4,15 +4,17 @@ import fileUpload from "express-fileupload";
 import express from "express";
 import bodyParser from 'body-parser';
 import expressSession from 'express-session';
+import { v4 as uuidv4 } from "uuid";
+import axios from "axios";
 
 // MongoDB Setup
 const userName = "ss5164_db_user";
 const server = "cluster0.h0feokf.mongodb.net";
 
 const encodedUsername = encodeURIComponent(userName);
-const encodedPassword = encodeURI(process.env.password);
+const encodedPassword = encodeURIComponent(process.env.password);
 
-const connectionURI = `mongodb+srv://${encodedUsername}:${encodedPassword}@${server}/?retryWrites=true&w=majority`
+const connectionURI = `mongodb+srv://${encodedUsername}:${encodedPassword}@${server}/?retryWrites=true&w=majority`;
 
 const client = new MongoClient(connectionURI, {
     serverApi: {
@@ -22,22 +24,22 @@ const client = new MongoClient(connectionURI, {
     }
 });
 
-// Express Setup
 const database = client.db("CST2120_CW2");
 const usersCollection = database.collection("Users");
 const postsCollection = database.collection("Posts");
-const contentsCollection = database.collection("Posts")
 
+// Express Setup
 const app = express();
 app.use(bodyParser.json());
+app.use(fileUpload());
 app.use(express.static("public"));
 
 app.use(
     expressSession({
         secret: 'cst2120 secret',
-        cookie: {maxAge: 60000},
+        cookie: { maxAge: 60 * 60 * 1000 },
         resave: false,
-        saveUninitialized: true
+        saveUninitialized: false
     })
 );
 
@@ -50,6 +52,42 @@ function requireLogin(request, response, next) {
         return;
     }
     next();
+}
+
+// Adds the author's name to each post
+async function addAuthorNames(posts) {
+    const userIds = posts
+        .map((post) => post.user_id)
+        .filter((id) => ObjectId.isValid(id))
+        .map((id) => new ObjectId(id));
+
+    const authors = await usersCollection
+        .find({ _id: { $in: userIds } }, { projection: { name: 1 } })
+        .toArray();
+
+    for (const post of posts) {
+        const author = authors.find((user) => user._id.toString() === post.user_id);
+        post.authorName = author ? author.name : "Unknown user";
+    }
+}
+
+// GROQ AI
+async function askGroq(systemPrompt, userMessage) {
+    const result = await axios.post(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+            model: "openai/gpt-oss-120b",
+            messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userMessage }
+            ],
+            max_tokens: 1000,
+            reasoning_effort: "low"
+        },
+        { headers: { Authorization: "Bearer " + process.env.GROQ_API_KEY } }
+    );
+
+    return result.data.choices[0].message.content;
 }
 
 // Register
@@ -79,6 +117,21 @@ app.post("/M01088086/users", async (request, response) => {
         });
 
         response.send({ registration: true, email: newUser.email });
+    } catch (error) {
+        response.send({ error: true, message: "Database error." });
+    }
+});
+
+// Search users
+app.get("/M01088086/users", async (request, response) => {
+    const searchTerm = request.query.q || "";
+
+    try {
+        const users = await usersCollection
+            .find({ name: { $regex: searchTerm, $options: "i" } }, { projection: { name: 1 } })
+            .toArray();
+
+        response.send({ users: users });
     } catch (error) {
         response.send({ error: true, message: "Database error." });
     }
@@ -115,7 +168,7 @@ app.post("/M01088086/login", async (request, response) => {
     }
 });
 
-// Log out
+// Log Out
 app.delete("/M01088086/login", (request, response) => {
     request.session.destroy((error) => {
         if (error) {
@@ -149,8 +202,7 @@ app.post("/M01088086/contents", requireLogin, async (request, response) => {
     }
 });
 
-
-// Posts
+// Search / List Posts
 app.get("/M01088086/contents", async (request, response) => {
     const searchTerm = request.query.q || "";
 
@@ -160,20 +212,7 @@ app.get("/M01088086/contents", async (request, response) => {
             .sort({ time_stamp: -1 })
             .toArray();
 
-        // Look up the name of each post's author
-        const userIds = posts
-            .map((post) => post.user_id)
-            .filter((id) => ObjectId.isValid(id))
-            .map((id) => new ObjectId(id));
-
-        const authors = await usersCollection
-            .find({ _id: { $in: userIds } }, { projection: { name: 1 } })
-            .toArray();
-
-        for (const post of posts) {
-            const author = authors.find((user) => user._id.toString() === post.user_id);
-            post.authorName = author ? author.name : "Judie";
-        }
+        await addAuthorNames(posts);
 
         response.send({ posts: posts });
     } catch (error) {
@@ -200,19 +239,86 @@ app.post("/M01088086/upload", requireLogin, async (request, response) => {
     const caption = request.body.content || "";
 
     try {
-        await myFile.mv("./public/images/" + newFileName);
+        await myFile.mv("./public/uploads/" + newFileName);
 
-        await contentsCollection.insertOne({
+        await postsCollection.insertOne({
             user_id: request.session.userId,
             content: caption.trim(),
             media_type: mediaType,
-            media_path: "/images/" + newFileName,
+            media_path: "/uploads/" + newFileName,
             time_stamp: new Date().toISOString()
         });
 
-        response.send({ upload: true, posted: true, serverPath: "/images/" + newFileName });
+        response.send({ upload: true, posted: true, serverPath: "/uploads/" + newFileName });
     } catch (error) {
         response.send({ upload: false, message: "Could not save file." });
+    }
+});
+
+// Follow a user
+app.post("/M01088086/follow/:userId", requireLogin, async (request, response) => {
+    const userToFollow = request.params.userId;
+
+    if (!ObjectId.isValid(userToFollow)) {
+        response.send({ error: true, message: "Invalid user ID." });
+        return;
+    }
+
+    if (userToFollow === request.session.userId) {
+        response.send({ error: true, message: "You cannot follow yourself." });
+        return;
+    }
+
+    try {
+        const user = await usersCollection.findOne({ _id: new ObjectId(userToFollow) });
+        if (!user) {
+            response.send({ error: true, message: "User not found." });
+            return;
+        }
+
+        await usersCollection.updateOne(
+            { _id: new ObjectId(request.session.userId) },
+            { $addToSet: { following: userToFollow } }
+        );
+
+        response.send({ followed: true, message: "You are now following " + user.name + "." });
+    } catch (error) {
+        response.send({ error: true, message: "Database error." });
+    }
+});
+
+// Unfollow a user
+app.delete("/M01088086/follow/:userId", requireLogin, async (request, response) => {
+    const userToUnfollow = request.params.userId;
+
+    try {
+        await usersCollection.updateOne(
+            { _id: new ObjectId(request.session.userId) },
+            { $pull: { following: userToUnfollow } }
+        );
+
+        response.send({ unfollowed: true, message: "User unfollowed." });
+    } catch (error) {
+        response.send({ error: true, message: "Database error." });
+    }
+});
+
+// Feed: posts only from users you follow
+app.get("/M01088086/feed", requireLogin, async (request, response) => {
+    try {
+        const currentUser = await usersCollection.findOne({ _id: new ObjectId(request.session.userId) });
+        const following = currentUser.following || [];
+
+        const posts = await postsCollection
+            .find({ user_id: { $in: following } })
+            .sort({ time_stamp: -1 })
+            .toArray();
+
+        await addAuthorNames(posts);
+
+        response.send({ posts: posts });
+    } catch (error) {
+        response.send({ error: true, message: "Database error." });
     }
 });
 
@@ -306,7 +412,46 @@ app.post("/M01088086/comments/:postId", requireLogin, async (request, response) 
     }
 });
 
-// Server start
+// Third-party data: a random recipe from TheMealDB
+app.get("/M01088086/meal", async (request, response) => {
+    try {
+        const result = await axios.get("https://www.themealdb.com/api/json/v1/1/random.php");
+        const meal = result.data.meals[0];
+
+        response.send({
+            name: meal.strMeal,
+            category: meal.strCategory,
+            area: meal.strArea,
+            image: meal.strMealThumb,
+            link: meal.strSource || meal.strYoutube || ""
+        });
+    } catch (error) {
+        response.send({ error: true, message: "Could not get a recipe right now." });
+    }
+});
+
+// AI feature 1: cooking assistant chat
+app.post("/M01088086/ai/chat", async (request, response) => {
+    const message = (request.body.message || "").trim();
+
+    if (message === "") {
+        response.send({ error: true, message: "Please type a question." });
+        return;
+    }
+
+    try {
+        const reply = await askGroq(
+            "You are a friendly cooking assistant for The Cooking Corner, a recipe-sharing website. " +
+            "Give short, practical answers about recipes, ingredients and cooking tips in under 100 words.",
+            message
+        );
+        response.send({ reply: reply });
+    } catch (error) {
+        response.send({ error: true, message: "The AI is not available right now." });
+    }
+});
+
+// Server Start
 async function startServer() {
     await client.connect();
     console.log("Connected to MongoDB");

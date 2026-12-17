@@ -13,15 +13,15 @@
     <header>
         <nav class="navbar">
 
-            <!-- Logo --> 
-            <button type="button" class="logo-link" data-page="home-page">
+            <!-- Logo -->
+            <button type="button" class="logo-link" data-page="home-page" aria-label="Home">
                 <img src="images/logo.svg" alt="Cooking Corner Logo" class="logo-img">
             </button>
 
             <!-- Search bar -->
             <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Search recipes or users...">
-                <button type="button" id="search-btn">
+                <input type="text" id="search-input" placeholder="Search recipes or users..." aria-label="Search">
+                <button type="button" id="search-btn" aria-label="Search">
                     <img src="images/search.svg" alt="" class="search-icon">
                 </button>
             </div>
@@ -29,7 +29,7 @@
             <!-- Navigation links -->
             <ul class="nav-links">
                 <li><button type="button" data-page="home-page" class="current">Home</button></li>
-                <li aclass="logged-out"><button type="button" data-page="login-page">Login</button></li>
+                <li class="logged-out"><button type="button" data-page="login-page">Login</button></li>
                 <li class="logged-out"><button type="button" data-page="register-page">Register</button></li>
                 <li class="logged-in hidden"><button type="button" data-page="profile-page">Profile</button></li>
                 <li class="logged-in hidden"><button type="button" id="logout-btn">Logout</button></li>
@@ -45,10 +45,8 @@
             <!-- Feed tabs -->
             <div class="feed-sections">
                 <ul class="feed-links">
-                    <li><a href="index.html" class="current">Your Feed</a></li>
-                    <li><a href="">Trending</a></li>
-                    <li><a href="">Latest</a></li>
-                    <li><a href="">Following</a></li>
+                    <li><button type="button" class="feed-tab current" data-feed="latest">Latest</button></li>
+                    <li class="logged-in hidden"><button type="button" class="feed-tab" data-feed="feed">Your Feed</button></li>
                 </ul>
 
                 <button type="button" id="post-btn" class="post-btn logged-in hidden">+ Post</button>
@@ -57,6 +55,7 @@
             <!-- Posts -->
             <section class="panel panel-main">
 
+                <!-- New post form (opened by the + Post button) -->
                 <form id="post-form" class="post-composer hidden" novalidate>
                     <textarea id="post-content" rows="3" placeholder="Share a recipe, tip or photo..." aria-label="Post text"></textarea>
 
@@ -64,7 +63,6 @@
                         <label for="post-image" class="upload-btn">Add Photo</label>
                         <input type="file" id="post-image" accept="image/*" class="file-input">
                         <span id="post-image-name" class="file-name"></span>
-
                         <button type="submit" class="form-submit composer-submit">Post</button>
                     </div>
 
@@ -78,7 +76,7 @@
 
             </section>
 
-            <!-- Post template -->
+            <!-- Post template: copied by JavaScript for each post -->
             <template id="post-template">
                 <article class="post">
                     <div class="post-header">
@@ -120,10 +118,25 @@
                     <h2>What's Cookin'</h2>
                     <img src="images/trend.svg" alt="" class="trend-img">
                 </div>
-                <div class="side-profiles">
-                    <img src="images/avatar.svg" alt="" class="post-avatar">
-                    <div class="post-author">
+
+                <!-- Recipe API -->
+                <div class="side-section meal-card">
+                    <h3>Try This Recipe</h3>
+                    <img id="meal-image" class="meal-image" alt="" hidden>
+                    <p id="meal-name" class="meal-name">Loading a recipe...</p>
+                    <p id="meal-info" class="meal-info"></p>
+                    <a id="meal-link" class="meal-link" href="" target="_blank" rel="noopener" hidden>View recipe</a>
+                    <button type="button" id="meal-refresh" class="follow-btn">Another recipe</button>
+                </div>
+
+                <!-- AI chat -->
+                <div class="ai-chat">
+                    <h3>AI Chat Bot</h3>
+                    <div class="ai-chat-box">
+                        <input type="text" id="ai-input" placeholder="Ask about your recipes..." aria-label="Ask the AI">
+                        <button type="button" id="ai-send">Ask</button>
                     </div>
+                    <p id="ai-reply" class="ai-reply"></p>
                 </div>
             </aside>
 
@@ -134,25 +147,25 @@
             <div class="auth-card">
                 <h2>Welcome Back</h2>
 
-        <form id="login-form" class="auth-form" novalidate>
-            <label for="login-email">Email</label>
-            <input type="email" id="login-email" name="email" placeholder="you@example.com">
-            <p id="login-email-error" class="field-error"></p>
+                <form id="login-form" class="auth-form" novalidate>
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="you@example.com">
+                    <p id="login-email-error" class="field-error"></p>
 
-            <label for="login-password">Password</label>
-            <input type="password" id="login-password" name="password" placeholder="Your password">
-            <p id="login-password-error" class="field-error"></p>
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="Your password">
+                    <p id="login-password-error" class="field-error"></p>
 
-            <p id="login-message" class="form-message"></p>
+                    <p id="login-message" class="form-message"></p>
 
-            <button type="submit" class="form-submit">Login</button>
-        </form>
+                    <button type="submit" class="form-submit">Login</button>
+                </form>
 
-        <p class="auth-switch">
-            Don't have an account?
-            <button type="button" class="link-btn" data-page="register-page">Register</button>
-        </p>
-    </div>
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button type="button" class="link-btn" data-page="register-page">Register</button>
+                </p>
+            </div>
         </section>
 
         <!-- REGISTER PAGE -->
@@ -204,11 +217,7 @@
             <div class="profile-card">
                 <img src="images/avatar.svg" alt="Profile picture" id="profile-avatar" class="profile-avatar">
 
-                <label for="profile-upload" class="upload-btn">Change Photo</label>
-                
-                <input type="file" id="profile-upload" accept="image/*" class="file-input">
-
-                <h2 id="profile-name" class="profile-name">Saifana M</h2>
+                <h2 id="profile-name" class="profile-name"></h2>
 
                 <div class="profile-stats">
                     <div class="stat">
@@ -220,26 +229,19 @@
                         <span class="stat-label">Following</span>
                     </div>
                 </div>
-                    <div class="profile-lists">
-                        <div class="profile-list">
-                            <h3>Following</h3>
-                            <ul id="following-list"></ul>
-                        </div>
-                        <div class="profile-list">
-                            <h3>Followers</h3>
-                            <ul id="followers-list"></ul>
+
+                <div class="profile-lists">
+                    <div class="profile-list">
+                        <h3>Following</h3>
+                        <ul id="following-list"></ul>
+                    </div>
+                    <div class="profile-list">
+                        <h3>Followers</h3>
+                        <ul id="followers-list"></ul>
                     </div>
                 </div>
             </div>
         </section>
-
-        <div class="AI-chat">
-            <h2>AI Chat Bot</h2>
-            <div class="AI-chat-box">
-                <input type="text" id="search-input" placeholder="Ask GROQ about your recipes...">
-                <button type="button" id="search-btn">
-            </div>
-        </div>
 
     </main>
 
