@@ -13,15 +13,15 @@
     <header>
         <nav class="navbar">
 
-            <!-- Logo -->
-            <button type="button" class="logo-link" data-page="home-page" aria-label="Home">
+            <!-- Logo --> 
+            <button type="button" class="logo-link" data-page="home-page">
                 <img src="images/logo.svg" alt="Cooking Corner Logo" class="logo-img">
             </button>
 
             <!-- Search bar -->
             <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Search recipes or users..." aria-label="Search">
-                <button type="button" id="search-btn" aria-label="Search">
+                <input type="text" id="search-input" placeholder="Search recipes or users...">
+                <button type="button" id="search-btn">
                     <img src="images/search.svg" alt="" class="search-icon">
                 </button>
             </div>
@@ -29,7 +29,7 @@
             <!-- Navigation links -->
             <ul class="nav-links">
                 <li><button type="button" data-page="home-page" class="current">Home</button></li>
-                <li class="logged-out"><button type="button" data-page="login-page">Login</button></li>
+                <li aclass="logged-out"><button type="button" data-page="login-page">Login</button></li>
                 <li class="logged-out"><button type="button" data-page="register-page">Register</button></li>
                 <li class="logged-in hidden"><button type="button" data-page="profile-page">Profile</button></li>
                 <li class="logged-in hidden"><button type="button" id="logout-btn">Logout</button></li>
@@ -51,12 +51,31 @@
                     <li><a href="">Following</a></li>
                 </ul>
 
-                <button type="button" id="post-btn" class="post-btn">+ Post</button>
+                <button type="button" id="post-btn" class="post-btn logged-in hidden">+ Post</button>
             </div>
 
             <!-- Posts -->
-            <section id="posts-container" class="panel panel-main">
-                <p class="posts-message">Loading posts...</p>
+            <section class="panel panel-main">
+
+                <form id="post-form" class="post-composer hidden" novalidate>
+                    <textarea id="post-content" rows="3" placeholder="Share a recipe, tip or photo..." aria-label="Post text"></textarea>
+
+                    <div class="composer-actions">
+                        <label for="post-image" class="upload-btn">Add Photo</label>
+                        <input type="file" id="post-image" accept="image/*" class="file-input">
+                        <span id="post-image-name" class="file-name"></span>
+
+                        <button type="submit" class="form-submit composer-submit">Post</button>
+                    </div>
+
+                    <p id="post-message" class="form-message"></p>
+                </form>
+
+                <!-- Posts load here -->
+                <div id="posts-container" class="posts-list">
+                    <p class="posts-message">Loading posts...</p>
+                </div>
+
             </section>
 
             <!-- Post template -->
@@ -80,14 +99,16 @@
                         </button>
                         <button type="button" class="action-btn" aria-label="Comments">
                             <img src="images/comment.svg" alt="" class="action-icon">
-                            <span>0</span>
+                            <span class="comment-count">0</span>
                         </button>
                     </div>
 
                     <div class="post-comments">
+                        <div class="comments-list"></div>
+
                         <div class="comment-form">
-                            <input type="text" placeholder="Write a comment..." aria-label="Write a comment">
-                            <button type="button">Send</button>
+                            <input type="text" class="comment-input" placeholder="Write a comment..." aria-label="Write a comment">
+                            <button type="button" class="comment-send">Send</button>
                         </div>
                     </div>
                 </article>
@@ -98,6 +119,11 @@
                 <div class="side-header">
                     <h2>What's Cookin'</h2>
                     <img src="images/trend.svg" alt="" class="trend-img">
+                </div>
+                <div class="side-profiles">
+                    <img src="images/avatar.svg" alt="" class="post-avatar">
+                    <div class="post-author">
+                    </div>
                 </div>
             </aside>
 
@@ -179,6 +205,7 @@
                 <img src="images/avatar.svg" alt="Profile picture" id="profile-avatar" class="profile-avatar">
 
                 <label for="profile-upload" class="upload-btn">Change Photo</label>
+                
                 <input type="file" id="profile-upload" accept="image/*" class="file-input">
 
                 <h2 id="profile-name" class="profile-name">Saifana M</h2>
@@ -193,8 +220,26 @@
                         <span class="stat-label">Following</span>
                     </div>
                 </div>
+                    <div class="profile-lists">
+                        <div class="profile-list">
+                            <h3>Following</h3>
+                            <ul id="following-list"></ul>
+                        </div>
+                        <div class="profile-list">
+                            <h3>Followers</h3>
+                            <ul id="followers-list"></ul>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <div class="AI-chat">
+            <h2>AI Chat Bot</h2>
+            <div class="AI-chat-box">
+                <input type="text" id="search-input" placeholder="Ask GROQ about your recipes...">
+                <button type="button" id="search-btn">
+            </div>
+        </div>
 
     </main>
 

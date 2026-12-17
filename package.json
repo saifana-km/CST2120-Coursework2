@@ -25,5 +25,6 @@
     "express-session": "^1.19.0",
     "mongodb": "^7.10.0",
     "uuid": "^14.0.3"
-  }
+  },
+  "devDependencies": {}
 }

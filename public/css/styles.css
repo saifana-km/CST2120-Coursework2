@@ -1,4 +1,4 @@
-/* ===== Base ===== */
+/* GLOBAL Base */
 * {
     box-sizing: border-box;
 }
@@ -10,7 +10,7 @@ body {
     margin: 0;
     font-family: "Segoe UI", Arial, sans-serif;
     background-color: #f9d3ae;
-    background-image: url("     ../images/background.svg");
+    background-image: url("../images/background.svg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -20,7 +20,7 @@ main {
     flex: 1;
 }
 
-/* ===== Header ===== */
+/* Header */
 header {
     position: sticky;
     top: 0;
@@ -39,10 +39,14 @@ header {
     padding: 0 1.5rem;
 }
 
-/* ===== Logo ===== */
+/* Logo */
 .logo-link {
     align-self: flex-start;
     margin-top: 5px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
 }
 
 .logo-img {
@@ -51,7 +55,7 @@ header {
     height: 150px;
 }
 
-/* ===== Navigation links ===== */
+/* Navigation bar */
 .nav-links {
     display: flex;
     align-items: center;
@@ -63,30 +67,37 @@ header {
     background-color: #7ebfa5;
 }
 
-.nav-links a {
-    display: block;
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background-color 0.2s, color 0.2s;
+.nav-links li.hidden {
+    display: none;
 }
 
-.nav-links a:hover {
+.nav-links button {
+    display: block;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.nav-links button:hover {
     background-color: #518671;
 }
 
-.nav-links a.current {
+.nav-links button.current {
     color: #518671;
     border-bottom: 3px solid #518671;
 }
 
-.nav-links a.current:hover {
+.nav-links button.current:hover {
     color: #ffffff;
 }
 
-/* ===== Search bar ===== */
+/* Search bar */
 .search-bar {
     display: flex;
     align-items: stretch;
@@ -113,11 +124,11 @@ header {
     border: none;
     background-color: #7ebfa5;
     cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .search-bar button:hover {
     background-color: #518671;
-    transition: background-color 0.2s, color 0.2s;
 }
 
 .search-icon {
@@ -125,7 +136,7 @@ header {
     height: 18px;
 }
 
-/* ===== Page layout ===== */
+/* Page layout */
 .content-layout {
     display: grid;
     grid-template-columns: 70% 25%;
@@ -133,7 +144,7 @@ header {
     row-gap: 1.5rem;
 }
 
-/* ===== Feed tabs ===== */
+/* Feed tabs */
 .feed-sections {
     display: flex;
     justify-content: space-between;
@@ -177,7 +188,7 @@ header {
     border-bottom: 3px solid #518671;
 }
 
-/* ===== Post button ===== */
+/* Post button */
 .post-btn {
     padding: calc(0.5rem + 2px) 1.5rem;
     border: 4px solid #518671;
@@ -195,7 +206,123 @@ header {
     border-color: #518671;
 }
 
-/* ===== Panels ===== */
+/* Follow button when already following */
+.follow-btn.following {
+    background-color: #7ebfa5;
+    color: #ffffff;
+}
+
+/* Like button when logged out */
+.action-btn:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+/* Profile following / followers lists */
+.profile-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.profile-list h3 {
+    margin: 0 0 0.5rem;
+    color: #518671;
+    font-size: 1.1rem;
+}
+
+.profile-list ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.profile-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.profile-list .follow-btn {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+.empty-list {
+    color: #777777;
+}
+
+/* Logged-in only items */
+.logged-in.hidden {
+    display: none;
+}
+
+/* New post form */
+.post-composer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.post-composer.hidden {
+    display: none;
+}
+
+.post-composer textarea {
+    padding: 0.75rem 1rem;
+    border: 3px solid #7ebfa5;
+    border-radius: 16px;
+    font: inherit;
+    resize: vertical;
+    outline: none;
+}
+
+.post-composer textarea:focus {
+    border-color: #518671;
+}
+
+.composer-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.composer-actions .upload-btn {
+    margin-top: 0;
+}
+
+.file-name {
+    color: #777777;
+    font-size: 0.85rem;
+}
+
+.composer-submit {
+    margin: 0 0 0 auto;
+    padding: 0.5rem 1.5rem;
+}
+
+/* Post list */
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Panels */
 .panel {
     min-height: 400px;
     padding: 1.5rem;
@@ -217,7 +344,7 @@ header {
     color: #ffffff;
 }
 
-/* ===== Post card ===== */
+/* Post card */
 .post {
     padding: 1.25rem;
     border-radius: 20px;
@@ -226,7 +353,7 @@ header {
     color: #333333;
 }
 
-/* ===== Post header ===== */
+/* Post header */
 .post-header {
     display: flex;
     align-items: center;
@@ -273,7 +400,7 @@ header {
     color: #ffffff;
 }
 
-/* ===== Post content ===== */
+/* Post content */
 .post-text {
     margin: 1rem 0;
     line-height: 1.5;
@@ -294,7 +421,7 @@ header {
     text-align: center;
 }
 
-/* ===== Like / comment buttons ===== */
+/* Like / comment buttons */
 .post-actions {
     display: flex;
     gap: 0.5rem;
@@ -320,17 +447,22 @@ header {
     background-color: #e3f2ec;
 }
 
+.action-icon {
+    width: 20px;
+    height: 20px;
+    transform: scale(1.6);
+}
+
+.action-btn {
+    padding: 0.15rem 0.9rem;
+}
+
 .like-btn.liked {
     background-color: #ffe3e3;
     color: #c0392b;
 }
 
-.action-icon {
-    width: 20px;
-    height: 20px;
-}
-
-/* ===== Comments ===== */
+/* Comments */
 .post-comments {
     margin-top: 1rem;
     padding-top: 0.75rem;
@@ -378,7 +510,7 @@ header {
     background-color: #518671;
 }
 
-/* ===== Side panel heading ===== */
+/* Side panel heading */
 .side-header {
     display: flex;
     align-items: center;
@@ -395,7 +527,23 @@ header {
     height: 3em;
 }
 
-/* ===== Footer ===== */
+.AI-chat {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 1.5rem;
+    background-color: rgba(104, 161, 152, 0.6);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-top: 50px;
+}
+
+.AI-chat h2{
+    margin: 1;
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+/* Footer */
 footer {
     margin-top: 3rem;
     background-color: #f9d3ae;
@@ -403,6 +551,7 @@ footer {
 
 .footer-container {
     display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     max-width: 1200px;
     margin: 0 auto;
@@ -441,53 +590,12 @@ footer {
     color: #518671;
 }
 
-/* ===== Nav buttons (Login / Register) styled like the nav links ===== */
-
-.nav-links li.hidden {
-    display: none;
-}
-
-.nav-links button {
-    display: block;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 999px;
-    background: none;
-    color: #ffffff;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.nav-links button:hover {
-    background-color: #518671;
-}
-
-/* ===== Page switching ===== */
+/* Page switching */
 .page.hidden {
     display: none;
 }
 
-/* ===== Logo button ===== */
-.logo-link {
-    padding: 0;
-    border: none;
-    background: none;
-    cursor: pointer;
-}
-
-/* ===== Active nav button ===== */
-.nav-links button.current {
-    color: #518671;
-    border-bottom: 3px solid #518671;
-}
-
-.nav-links button.current:hover {
-    color: #ffffff;
-}
-
-/* ===== Login / Register pages ===== */
+/* Login / Register pages */
 .auth-page,
 .profile-page {
     display: flex;
@@ -511,7 +619,7 @@ footer {
     text-align: center;
 }
 
-/* ===== Profile page ===== */
+/* Profile page */
 .profile-card {
     display: flex;
     flex-direction: column;
@@ -561,7 +669,7 @@ footer {
     font-size: 1.8rem;
 }
 
-/* ===== Follower / following counts ===== */
+/* Follower / following counts */
 .profile-stats {
     display: flex;
     gap: 1rem;
@@ -589,7 +697,7 @@ footer {
     font-size: 0.9rem;
 }
 
-/* ===== Form fields ===== */
+/* Form fields */
 .auth-form {
     display: flex;
     flex-direction: column;
@@ -617,7 +725,7 @@ footer {
     border-color: #518671;
 }
 
-/* ===== Error / success message ===== */
+/* Error / success message */
 .form-message {
     min-height: 1.2em;
     margin: 0.75rem 0 0;
@@ -626,7 +734,7 @@ footer {
     text-align: center;
 }
 
-/* ===== Field error messages ===== */
+/* Field error messages */
 .field-error {
     min-height: 1em;
     margin: 0.25rem 0 0 0.75rem;
@@ -639,7 +747,7 @@ footer {
     font-weight: 600;
 }
 
-/* ===== Submit button (matches the Post button) ===== */
+/* Submit button */
 .form-submit {
     margin-top: 0.75rem;
     padding: 0.7rem 1.5rem;
@@ -658,7 +766,7 @@ footer {
     border-color: #518671;
 }
 
-/* ===== Switch between login and register ===== */
+/* Switch between login and register */
 .auth-switch {
     margin: 1.25rem 0 0;
     color: #518671;
