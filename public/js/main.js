@@ -2,11 +2,12 @@
 let currentUserId = null;
 let followingIds = [];
 
-// Which posts are showing: "latest", "feed" or "search"
+// Feed
 let currentFeed = "latest";
 let searchTerm = "";
 
 // Sends a request to the server and returns the JSON reply
+
 async function sendRequest(url, method, data) {
     const options = { method: method };
 
@@ -399,6 +400,7 @@ function selectFeed(feedName) {
 
 for (const tab of feedTabs) {
     tab.addEventListener("click", () => {
+        userResults.hidden = true;
         selectFeed(tab.dataset.feed);
         loadPosts();
     });
@@ -484,6 +486,7 @@ async function runSearch() {
     showPage("home-page");
 
     if (searchTerm === "") {
+        userResults.hidden = true;
         selectFeed("latest");
         loadPosts();
         return;
@@ -494,6 +497,7 @@ async function runSearch() {
 
     const result = await sendRequest("/M01088086/users?q=" + encodeURIComponent(searchTerm), "GET");
     showUserResults(result.users || []);
+    userResults.hidden = false;
 }
 
 searchButton.addEventListener("click", runSearch);

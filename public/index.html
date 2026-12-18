@@ -55,7 +55,7 @@
             <!-- Posts -->
             <section class="panel panel-main">
 
-                <!-- New post form (opened by the + Post button) -->
+                <!-- New post form -->
                 <form id="post-form" class="post-composer hidden" novalidate>
                     <textarea id="post-content" rows="3" placeholder="Share a recipe, tip or photo..." aria-label="Post text"></textarea>
 
@@ -69,6 +69,9 @@
                     <p id="post-message" class="form-message"></p>
                 </form>
 
+                <!-- User search results -->
+                <ul id="user-results" class="user-results" hidden></ul>
+
                 <!-- Posts load here -->
                 <div id="posts-container" class="posts-list">
                     <p class="posts-message">Loading posts...</p>
@@ -76,7 +79,7 @@
 
             </section>
 
-            <!-- Post template: copied by JavaScript for each post -->
+            <!-- Post template -->
             <template id="post-template">
                 <article class="post">
                     <div class="post-header">

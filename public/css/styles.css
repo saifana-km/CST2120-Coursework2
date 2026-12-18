@@ -191,6 +191,10 @@ header {
     border-bottom: 3px solid #518671;
 }
 
+.user-results[hidden] {
+    display: none;
+}
+
 /* Post button */
 .post-btn {
     padding: calc(0.5rem + 2px) 1.5rem;
